@@ -80,7 +80,7 @@ spec:
               cpu: "100m"
             limits:
               memory: "200Mi"
-              cpu: "200m"
+              cpu: "1"
           volumeMounts:
             - name: secret-datasource
               mountPath: /usr/src/myapp/datasource
