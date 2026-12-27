@@ -44,19 +44,20 @@ spec:
             - configMapRef:
                 name: api-tester-3221-properties
           terminationMessagePath: "/usr/src/myapp/log/termination.message"
-#          hostAliases:
-#            - ip: "20.200.245.247"
-#              hostnames:
-#                - "github.com"
-#          dnsPolicy: None
-#          dnsConfig:
-#            nameservers:
-#              - "8.8.8.8"
-#              - "8.8.4.4"
+          #          hostAliases:
+          #            - ip: "20.200.245.247"
+          #              hostnames:
+          #                - "github.com"
+          #          dnsPolicy: None
+          #          dnsConfig:
+          #            nameservers:
+          #              - "8.8.8.8"
+          #              - "8.8.4.4"
           lifecycle:
             preStop:
               exec:
-                command: ["sh", "-c", "sleep 5; curl localhost:8080/graceful-shutdown"]
+                command:
+                  ["sh", "-c", "sleep 5; curl localhost:8080/graceful-shutdown"]
           startupProbe:
             httpGet:
               path: "/startup"
@@ -81,7 +82,7 @@ spec:
               cpu: "100m"
             limits:
               memory: "200Mi"
-              cpu: "200m"
+              cpu: "1"
           volumeMounts:
             - name: secret-datasource
               mountPath: /usr/src/myapp/datasource
